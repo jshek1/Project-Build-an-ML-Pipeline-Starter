@@ -9,7 +9,7 @@ In this project you will build such a pipeline.
 
 ### Project Links
 - [GitHub Repository](https://github.com/jshek1/Project-Build-an-ML-Pipeline-Starter)
-- [Weights & Biases Project](https://app.forge.coreweave.com/jshek1-wgu/nyc_airbnb)
+- [Weights & Biases Project](https://forge.coreweave.com/wandb/jshek1-wgu/nyc_airbnb/overview)
 - [Release 1.0.0](https://github.com/jshek1/Project-Build-an-ML-Pipeline-Starter/releases/tag/1.0.0)
 - [Release 1.0.1](https://github.com/jshek1/Project-Build-an-ML-Pipeline-Starter/releases/tag/1.0.1)
 
