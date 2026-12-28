@@ -5,9 +5,42 @@ on the price of similar properties. Your company receives new data in bulk every
 to be retrained with the same cadence, necessitating an end-to-end pipeline that can be reused.
 
 In this project you will build such a pipeline.
+## Project Results
+
+### Project Links
+- [GitHub Repository](https://github.com/jshek1/Project-Build-an-ML-Pipeline-Starter)
+- [Weights & Biases Project](https://app.forge.coreweave.com/jshek1-wgu/nyc_airbnb)
+- [Release 1.0.0](https://github.com/jshek1/Project-Build-an-ML-Pipeline-Starter/releases/tag/1.0.0)
+- [Release 1.0.1](https://github.com/jshek1/Project-Build-an-ML-Pipeline-Starter/releases/tag/1.0.1)
+
+### Model Training and Testing
+I used MLflow to connect the different steps of the pipeline and W&B to track the datasets, experiments, and model results.
+
+I tested five different Random Forest configurations, including the original model. I decided to keep the original configuration with a max depth of 15 and 100 estimators because it had the lowest validation MAE and highest R² among the models tested.
+| Metric | Original Model (v0) | New Model (v5) |
+|---|---:|---:|
+| Validation MAE | $34.13 | $32.42 |
+| Validation R² | 0.55192 | 0.57986 |
+| Test MAE | $33.85 | Not tested |
+| Test R² | 0.56405 | Not tested |
+
+I kept the original model as `prod` since it was tested on the separate test dataset.
+
+### Pipeline Release and Updates
+When I ran release 1.0.0 with `sample2.csv`, five out of six data validation tests passed. The geographic boundary test failed because one record was outside the accepted boundaries.
+
+For release 1.0.1, I added longitude and latitude filtering to the basic cleaning step. This removed one record from the dataset, leaving 46,427 rows and 16 columns.
+
+After running the updated release, all six data validation tests passed, and a new model was successfully trained and exported to W&B.
+
+### Environment Setup
+I completed this project in the Udacity cloud workspace using Python 3.13, MLflow 3.3.2, W&B 0.24.0, and Hydra 1.3.2.
+
+I used the local components folder and configured W&B to use the CoreWeave Forge API endpoint (`https://api.forge.coreweave.com`). The API key was set through the `WANDB_API_KEY` environment variable and was not included in the repository.
+
+When running the pipeline for the first time in a new W&B project, the original cleaned dataset needs the `reference` alias before running the data validation step.
 
 ## Table of contents
-
 - [Preliminary steps](#preliminary-steps)
   * [Fork the Starter Kit](#fork-the-starter-kit)
   * [Create environment](#create-environment)
@@ -19,9 +52,7 @@ In this project you will build such a pipeline.
 ## Preliminary steps
 
 ### Supported Operating Systems
-
 This project is compatible with the following operating systems:
-
 - **Ubuntu 22.04** (Jammy Jellyfish) - both Ubuntu installation and WSL (Windows Subsystem for Linux)
 - **Ubuntu 24.04** - both Ubuntu installation and WSL (Windows Subsystem for Linux)
 - **macOS** - compatible with recent macOS versions
@@ -29,7 +60,6 @@ This project is compatible with the following operating systems:
 Please ensure you are using one of the supported OS versions to avoid compatibility issues.
 
 ### Python Requirement
-
 This project requires **Python 3.13**. Please ensure that you have Python 3.13 installed and set as the default version in your environment to avoid any runtime issues.
 
 ### Fork the Starter kit
@@ -166,7 +196,6 @@ If you are ok with that list, execute this command to clean them up:
 This will iterate over all the environments created by `mlflow` and remove them.
 
 ### MLflow & Wandb
-
 If you see the any error while running the command:
 
 ```
@@ -177,5 +206,4 @@ Please, make sure all steps are using **the same** python version and that you h
 
 
 ## License
-
 [License](LICENSE.txt)
