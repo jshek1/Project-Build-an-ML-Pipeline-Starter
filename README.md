@@ -24,7 +24,7 @@ I tested five different Random Forest configurations, including the original mod
 | Test MAE | $33.85 | Not tested |
 | Test R² | 0.56405 | Not tested |
 
-I kept the original model as `prod` since it was tested on the separate test dataset.
+I initially selected model v0 as `prod` after testing it on the separate test dataset. After retraining with sample2.csv, I assigned the `prod` alias to model v5, which had a lower validation MAE. I also updated the `reference` alias to the latest cleaned dataset (v2).
 
 ### Pipeline Release and Updates
 When I ran release 1.0.0 with `sample2.csv`, five out of six data validation tests passed. The geographic boundary test failed because one record was outside the accepted boundaries.
